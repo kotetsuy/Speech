@@ -1,0 +1,46 @@
+[project]
+# Phase 3 (ROCm / gfx1151) environment — inference only.
+# Deliberately a separate uv project from env-cpu: different PyTorch build
+# series, so the whole dependency graph differs and gets its own uv.lock.
+name = "nemo-rocm-verify-rocm"
+version = "0.1.0"
+description = "ROCm (gfx1151) NeMo Speech environment for nemotron-3.5-asr-streaming-0.6b inference"
+requires-python = "==3.12.*"
+dependencies = [
+    "nemo-toolkit[asr]",
+    "torch==2.9.1+rocm7.13.0",
+    "cython",
+    "soundfile",
+    "librosa",
+    "huggingface-hub[cli]",
+]
+
+[tool.uv]
+# Same reason as env-cpu: pins the resolution to Linux so NeMo's own darwin /
+# cu12 / cu13 torch index entries drop out of the solve.
+environments = ["sys_platform == 'linux'"]
+# torch 2.9.1+rocm7.13.0 depends on `rocm[libraries]==7.13.0`, whose sdist only
+# exists on the AMD index. The default first-index strategy stops at PyPI for it
+# and the solve fails; best-match lets the resolver look across both indexes.
+index-strategy = "unsafe-best-match"
+
+[tool.uv.sources]
+# Same checkout as env-cpu, so any ROCm patch applies to both and to the Phase 4 fork.
+# Fork base: NVIDIA-NeMo/Speech @ ef41369156bd4998a707ab1078c61dfc97410a7d
+nemo-toolkit = { path = "../..", editable = true }
+# gfx1151-specific index is mandatory: the multi-arch ROCm wheels fail at runtime on
+# this GPU with hipErrorInvalidImage / kpack_load_code_object failed with error: 13.
+torch = [{ index = "rocm-gfx1151", marker = "sys_platform == 'linux'" }]
+# torch==2.9.1+rocm7.13.0 pulls its ROCm runtime in as wheels; those live on the same
+# index. The index is `explicit`, so each of them has to be routed to it by name —
+# otherwise uv looks for `rocm[libraries]==7.13.0` on PyPI and the solve fails.
+rocm = { index = "rocm-gfx1151" }
+rocm-bootstrap = { index = "rocm-gfx1151" }
+rocm-sdk-core = { index = "rocm-gfx1151" }
+rocm-sdk-devel = { index = "rocm-gfx1151" }
+rocm-sdk-libraries-gfx1151 = { index = "rocm-gfx1151" }
+pytorch-triton-rocm = { index = "rocm-gfx1151" }
+
+[[tool.uv.index]]
+name = "rocm-gfx1151"
+url = "https://repo.amd.com/rocm/whl/gfx1151/"

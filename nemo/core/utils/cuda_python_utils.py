@@ -47,6 +47,13 @@ def check_cuda_python_cuda_graphs_conditional_nodes_supported():
     if not torch.cuda.is_available():
         raise EnvironmentError("CUDA is not available")
 
+    # On a ROCm/HIP build `torch.cuda.is_available()` is True but there is no CUDA driver:
+    # cuda-python would fail to dlopen libcuda.so.1 and raise a bare RuntimeError, which
+    # callers such as `maybe_enable_cuda_graphs` do not catch. Report it as an unsupported
+    # environment instead, so they fall back to the non-graph decoding path.
+    if torch.version.hip is not None:
+        raise EnvironmentError("CUDA graphs with conditional nodes are not supported on ROCm/HIP")
+
     try:
         from cuda.bindings import driver as cuda
     except ImportError:

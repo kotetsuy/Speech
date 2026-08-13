@@ -1,0 +1,101 @@
+[
+  {
+    "audio": "human_greeting.wav",
+    "duration_sec": 3.75,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0765,
+    "mean_sec": 0.0764,
+    "min_sec": 0.076,
+    "max_sec": 0.0768,
+    "text": "こんにちは"
+  },
+  {
+    "audio": "human_mountain.wav",
+    "duration_sec": 4.0,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0861,
+    "mean_sec": 0.0862,
+    "min_sec": 0.0859,
+    "max_sec": 0.087,
+    "text": "日本で二番目に高い山は"
+  },
+  {
+    "audio": "human_river.wav",
+    "duration_sec": 4.0,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0837,
+    "mean_sec": 0.0838,
+    "min_sec": 0.0835,
+    "max_sec": 0.0844,
+    "text": "日本で一番長い川は"
+  },
+  {
+    "audio": "ritsu_greeting.wav",
+    "duration_sec": 1.353,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0519,
+    "mean_sec": 0.0519,
+    "min_sec": 0.0517,
+    "max_sec": 0.0523,
+    "text": "こんにちは"
+  },
+  {
+    "audio": "ritsu_mountain.wav",
+    "duration_sec": 2.655,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0799,
+    "mean_sec": 0.08,
+    "min_sec": 0.0796,
+    "max_sec": 0.0807,
+    "text": "日本で二番目に高い山は"
+  },
+  {
+    "audio": "ritsu_river.wav",
+    "duration_sec": 2.409,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0624,
+    "mean_sec": 0.0624,
+    "min_sec": 0.062,
+    "max_sec": 0.063,
+    "text": "一本で一番長い川は"
+  },
+  {
+    "audio": "zundamon_greeting.wav",
+    "duration_sec": 1.556,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0523,
+    "mean_sec": 0.0524,
+    "min_sec": 0.0522,
+    "max_sec": 0.0526,
+    "text": "こんにちは"
+  },
+  {
+    "audio": "zundamon_mountain.wav",
+    "duration_sec": 2.953,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0799,
+    "mean_sec": 0.0799,
+    "min_sec": 0.0796,
+    "max_sec": 0.0806,
+    "text": "日本で二番目に高い山は"
+  },
+  {
+    "audio": "zundamon_river.wav",
+    "duration_sec": 2.815,
+    "device": "cuda",
+    "runs": 20,
+    "median_sec": 0.0781,
+    "mean_sec": 0.0781,
+    "min_sec": 0.0778,
+    "max_sec": 0.0789,
+    "text": "日本で一番長い川は"
+  }
+]

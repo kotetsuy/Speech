@@ -1,0 +1,37 @@
+[project]
+# Phase 0 (CPU) environment for the NeMo ROCm porting validation.
+# Kept as its own uv project so that the CPU and ROCm environments have
+# completely separate lockfiles (see 仕様書 Phase 3).
+name = "nemo-rocm-verify-cpu"
+version = "0.1.0"
+description = "CPU-only NeMo Speech environment for nemotron-3.5-asr-streaming-0.6b validation"
+requires-python = "==3.12.*"
+dependencies = [
+    "nemo-toolkit[asr]",
+    "torch",
+    "torchaudio",
+    "cython",
+    "soundfile",
+    "librosa",
+    "huggingface-hub[cli]",
+]
+
+[tool.uv]
+# This validation only ever runs on the NucBox (Linux). Restricting the
+# resolution environment also removes NeMo's darwin/non-linux torch index
+# entries from the solve, which otherwise conflict with pytorch-cpu.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+# Fork base for Phase 4: NVIDIA-NeMo/Speech @ ef41369156bd4998a707ab1078c61dfc97410a7d
+# (nemo-toolkit 3.1.0.dev, 96 commits after tag v3.0.0)
+nemo-toolkit = { path = "../..", editable = true }
+# Marker-scoped so these do not collide with the torch index entries that
+# NVIDIA-NeMo/Speech's own pyproject declares (darwin -> pypi, cu12/cu13 -> CUDA).
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchaudio = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
